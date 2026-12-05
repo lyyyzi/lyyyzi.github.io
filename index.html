@@ -82,8 +82,18 @@ h1{font-size:clamp(56px,11vw,112px);font-weight:700;letter-spacing:-.045em;line-
 .more:hover::after,.card:hover .more::after{transform:translateX(4px)}
 
 /* Status strip */
-.status{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin:0 auto;max-width:760px;padding-bottom:110px}
-.status div{background:var(--bg-alt);border-radius:22px;padding:26px 28px;text-align:left}
+.status{display:grid;grid-template-columns:1.55fr 1fr;gap:20px;margin:0 auto;padding-bottom:110px}
+.status>div{background:var(--bg-alt);border-radius:28px;padding:26px 28px;text-align:left;transition:background-color .4s}
+.status .sub{display:block;color:var(--muted);font-size:15px;font-weight:500;margin-top:4px;letter-spacing:-.01em}
+/* Rivian photo card */
+.now{padding:0!important;overflow:hidden;display:flex;flex-direction:column}
+.car{height:270px;margin:0;overflow:hidden;background:#13243a}  /* photo height on desktop */
+.car img{width:100%;height:100%;display:block;object-fit:cover;object-position:center;transition:transform 1.4s cubic-bezier(.2,.8,.2,1)}  /* object-position: center / left / right / top / bottom */
+.now:hover .car img{transform:scale(1.05)}
+.now .txt{padding:22px 28px 26px}
+/* M.S. card */
+.study{display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.study .big{font-size:clamp(72px,9vw,104px);font-weight:800;letter-spacing:-.05em;line-height:.95}
 .status small{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px}
 .status strong{font-size:21px;font-weight:600;letter-spacing:-.02em}
 .live{width:8px;height:8px;border-radius:50%;background:#30d158;box-shadow:0 0 0 0 rgba(48,209,88,.6);animation:pulse 2s infinite}
@@ -176,6 +186,7 @@ footer a:hover{text-decoration:underline}
   .eyebrow{font-size:16px}
   .status,.bento,.grid{grid-template-columns:1fr}
   .status{padding-bottom:72px}
+  .car{height:210px}  /* photo height on phones */
   section{padding:72px 0}
   .tile{padding:30px}
   .card .art{height:160px}
@@ -200,8 +211,23 @@ footer a:hover{text-decoration:underline}
 </div></header>
 
 <div class="status reveal">
-<div><small><span class="live" aria-hidden="true"></span>Now</small><strong>Software Engineer Intern at Rivian</strong></div>
-<div><small>Studying</small><strong>M.S. Computer Science, Simon Fraser University</strong></div>
+<div class="now">
+<figure class="car">
+<!-- ===================== YOUR RIVIAN PHOTO GOES HERE =====================
+     1. Upload your photo to the repo inside a folder called "assets"
+        (on GitHub: Add file > Upload files, and type  assets/  before the file name).
+     2. Make the src below match the file name exactly, capital letters and
+        extension included, e.g. assets/rivian.jpg or assets/my-r1s.png
+     3. Change the alt text to describe the photo.
+     ======================================================================= -->
+<img src="assets/rivian.jpg" alt="Rivian electric vehicle">
+</figure>
+<div class="txt"><small><span class="live" aria-hidden="true"></span>Now</small><strong>Software Engineer Intern at Rivian</strong><span class="sub">Where my love for cars meets my work.</span></div>
+</div>
+<div class="study">
+<div><small>Studying</small><strong>M.S. Computer Science</strong><span class="sub">Simon Fraser University</span></div>
+<div class="big grad">M.S.</div>
+</div>
 </div>
 </div>
 
